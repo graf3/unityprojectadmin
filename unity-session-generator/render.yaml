@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: unity-session-generator
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
