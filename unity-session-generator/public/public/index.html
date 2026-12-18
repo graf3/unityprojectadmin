@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>UNITY PROJECT — Session Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">U</span><span><b>UNITY PROJECT</b><small>ADMINISTRATION TOOLS</small></span></a>
+      <span class="online"><i></i> SESSION GENERATOR</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><span></span> COMMUNITY MANAGEMENT</div>
+      <h1>Генератор <em>сессий</em></h1>
+      <p>Создавайте аккуратные объявления для Discord за пару кликов.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel editor">
+        <div class="panel-head"><div><span class="step">01</span><h2>Параметры объявления</h2></div><span class="muted">НАСТРОЙКА</span></div>
+        <label class="field-label">Тип объявления</label>
+        <div class="template-grid" id="templates">
+          <button class="template active" data-type="session"><span>🎮</span><b>Игровая сессия</b><small>Сбор игроков</small></button>
+          <button class="template" data-type="recruitment"><span>🛡️</span><b>Набор</b><small>В организацию</small></button>
+          <button class="template" data-type="event"><span>🎉</span><b>Мероприятие</b><small>Анонс события</small></button>
+        </div>
+        <div class="form-grid">
+          <label><span class="field-label">Дата сессии</span><input id="date" type="date" required></label>
+          <label><span class="field-label">Время начала</span><input id="time" type="time" value="18:30" required></label>
+        </div>
+        <label><span class="field-label">Игровая зона</span><input id="location" value="Зарайск, Московская область" maxlength="120"></label>
+        <label class="field-label" for="weather">Погода и температура</label>
+        <input id="weather" value="-10 градусов, гололёд, метель" maxlength="120">
+        <div class="field-row"><span class="field-label">Доступные департаменты</span><span class="muted" id="chosen-count">4 выбрано</span></div>
+        <div class="departments" id="departments">
+          <label class="check"><input type="checkbox" value="Гражданский департамент" checked><span class="checkmark">✓</span>Гражданский департамент</label>
+          <label class="check"><input type="checkbox" value="ППС / ДПС" checked><span class="checkmark">✓</span>ППС / ДПС</label>
+          <label class="check"><input type="checkbox" value="Росгвардия" checked><span class="checkmark">✓</span>Росгвардия</label>
+          <label class="check"><input type="checkbox" value="Экстренные службы" checked><span class="checkmark">✓</span>Экстренные службы</label>
+          <label class="check"><input type="checkbox" value="МЧС"><span class="checkmark">✓</span>МЧС</label>
+          <label class="check"><input type="checkbox" value="СМП"><span class="checkmark">✓</span>СМП</label>
+        </div>
+        <label class="field-label" for="description">Дополнительный текст <small>необязательно</small></label>
+        <textarea id="description" rows="3" maxlength="700" placeholder="Например: сбор возле центральной площади..."></textarea>
+        <div class="actions">
+          <button class="btn secondary" id="reset">↺ Сбросить</button>
+          <button class="btn primary" id="send"><span>Отправить в Discord</span><b>↗</b></button>
+        </div>
+        <p class="secure-note">🔒 Webhook хранится на сервере и не раскрывается посетителям сайта.</p>
+      </div>
+      <aside class="panel preview-panel">
+        <div class="panel-head"><div><span class="step">02</span><h2>Предпросмотр</h2></div><span class="live"><i></i> LIVE</span></div>
+        <div class="discord-card">
+          <div class="discord-top"><span class="discord-avatar">U</span><div><b>UNITY PROJECT</b><small>Бот · сейчас</small></div><span class="bot-tag">BOT</span></div>
+          <div class="mention">@everyone</div>
+          <div class="embed">
+            <div class="embed-accent"></div>
+            <div class="embed-content">
+              <h3 id="preview-title">📢 Объявление о начале игровой сессии</h3>
+              <p>🕒 <b>Время:</b> <span id="p-time">18:30</span></p>
+              <p>📅 <b>Дата:</b> <span id="p-date">Выберите дату</span></p>
+              <p>⏳ <b>До начала:</b> <span id="p-countdown">Выберите дату и время</span></p>
+              <p>📍 <b>Игровая зона:</b> <span id="p-location">Зарайск, Московская область</span></p>
+              <p id="weather-line">🌨️ <b>Погода:</b> <span id="p-weather">-10 градусов, гололёд, метель</span></p>
+              <p class="list-title">Доступные департаменты:</p>
+              <ul id="p-departments"><li>Гражданский департамент</li><li>ППС / ДПС</li><li>Росгвардия</li><li>Экстренные службы</li></ul>
+              <p id="p-description" class="description"></p>
+              <p class="closing">☑️ Поставьте реакцию или отметьте участие. Всех ждём.</p>
+            </div>
+          </div>
+          <div class="fake-reaction">☑️ <span>Участвую</span> <b>—</b></div>
+        </div>
+        <div class="preview-foot"><span>ФОРМАТ DISCORD MARKDOWN</span><span>Автообновление предпросмотра</span></div>
+      </aside>
+    </section>
+    <footer><span>© UNITY PROJECT</span><span>SESSION GENERATOR <b>•</b> v1.0</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

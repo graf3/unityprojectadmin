@@ -1,0 +1,15 @@
+{
+  "name": "unity-session-generator",
+  "version": "1.1.0",
+  "private": true,
+  "description": "UNITY PROJECT Discord session announcement generator",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}
